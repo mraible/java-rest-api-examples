@@ -20,6 +20,7 @@ dependencies {
     compileOnly("io.micronaut:micronaut-http-client")
     runtimeOnly("ch.qos.logback:logback-classic")
     testImplementation("io.micronaut:micronaut-http-client")
+    testImplementation("org.testcontainers:testcontainers")
     aotPlugins(platform("io.micronaut.platform:micronaut-platform:5.2.8"))
     aotPlugins("io.micronaut.security:micronaut-security-aot")
 }

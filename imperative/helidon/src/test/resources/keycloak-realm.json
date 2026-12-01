@@ -1,0 +1,15 @@
+{
+  "realm": "rest-api",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "rest-api-test",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "test-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ]
+}

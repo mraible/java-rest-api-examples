@@ -14,6 +14,7 @@ public class Main {
 
     public static void main(String[] args) {
         LogConfig.configureRuntime();
+        Services.set(Config.class, Config.create());
         WebServerConfig.Builder builder = WebServer.builder();
         setup(builder);
         WebServer server = builder.port(8080).build();
@@ -28,8 +29,7 @@ public class Main {
     }
 
     static void setup(WebServerConfig.Builder server) {
-        Config config = Config.create();
-        Services.set(Config.class, config);
+        Config config = Services.get(Config.class);
 
         server.routing(routing -> routing
             .addFeature(SecurityHttpFeature.create(config.get("security.web-server")))
