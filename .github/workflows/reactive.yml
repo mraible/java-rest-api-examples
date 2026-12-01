@@ -34,7 +34,7 @@ jobs:
       - name: Build Quarkus project
         run: |
           cd reactive/quarkus
-          ./gradlew build -Dquarkus.package.type=native -Dquarkus.native.container-build=true
+          ./gradlew build -Dquarkus.native.enabled=true -Dquarkus.package.jar.enabled=false -Dquarkus.native.container-build=true
           docker build -f src/main/docker/Dockerfile.native -t quarkus .
           docker tag quarkus:latest mraible/quarkus-reactive:latest
         shell: bash

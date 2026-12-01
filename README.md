@@ -31,7 +31,13 @@ git clone https://github.com/mraible/java-rest-api-examples.git
 You will need a JDK with GraalVM and its native-image compiler. Using [SDKMAN](https://sdkman.io), run the following command and set it as the default:
 
 ```bash
-sdk install java 25-graalce
+sdk install java 25.5.5.0+3-graalce
+```
+
+The reactive Helidon example requires Java 27, so install it too:
+
+```bash
+sdk install java 27.0.0.0+35-tem
 ```
 
 Next, you'll need a [free Auth0 developer account](https://auth0.com/signup). 

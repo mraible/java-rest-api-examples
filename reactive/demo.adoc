@@ -9,7 +9,7 @@ These instructions how to create native images with *reactive* versions of Micro
 
 **Prerequisites:**
 
-- https://sdkman.io/[SDKMAN] (for Java 21 with GraalVM)
+- https://sdkman.io/[SDKMAN] (for Java 25 with GraalVM)
 - https://httpie.io/[HTTPie] (a better version of cURL)
 - A free https://auth0.com/signup[Auth0 account] and the https://github.com/auth0/auth0-cli#installation[Auth0 CLI]
 
@@ -19,9 +19,13 @@ toc::[]
 
 == Install a JDK with GraalVM
 
-Use SDKMAN to install Java 21 with GraalVM
+Use SDKMAN to install Java 25 with GraalVM
 
-  sdk install java 21.0.2-graalce
+  sdk install java 25.5.5.0+3-graalce
+
+The Helidon example uses Helidon 27, which requires Java 27. Install it too:
+
+  sdk install java 27.0.0.0+35-tem
 
 == Generate an OAuth 2.0 Access Token
 
@@ -212,7 +216,7 @@ For more information, see Quarkus' https://quarkus.io/guides/getting-started-rea
 
 . Compile your Quarkus app into a native binary:
 
-  quarkus build --native # Gradle: ./gradlew build -Dquarkus.package.type=native
+  quarkus build --native # Gradle: ./gradlew build -Dquarkus.native.enabled=true -Dquarkus.package.jar.enabled=false
 
 . Start your Quarkus app:
 
