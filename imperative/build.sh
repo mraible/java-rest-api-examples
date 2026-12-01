@@ -6,7 +6,7 @@ set -e
 rm -rf {micronaut,quarkus,spring-boot}/build
 rm -rf helidon/target
 
-source ~/.sdkman/bin/sdkman-init.sh
+source "${SDKMAN_DIR:-$HOME/.sdkman}/bin/sdkman-init.sh"
 sdk use java 25.5.5.0+3-graalce
 
 echo "Building Micronaut..."
