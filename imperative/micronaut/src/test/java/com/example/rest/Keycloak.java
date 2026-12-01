@@ -1,10 +1,12 @@
 package com.example.rest;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -24,7 +26,7 @@ public final class Keycloak {
     private static final String CLIENT_SECRET = "test-secret";
     private static final Pattern ACCESS_TOKEN = Pattern.compile("\"access_token\"\\s*:\\s*\"([^\"]+)\"");
 
-    private static final GenericContainer<?> CONTAINER = new GenericContainer<>("quay.io/keycloak/keycloak:26.8.2-3")
+    private static final GenericContainer<?> CONTAINER = new GenericContainer<>(image())
         .withCopyFileToContainer(MountableFile.forClasspathResource("keycloak-realm.json"), "/opt/keycloak/data/import/realm.json")
         .withCommand("start-dev", "--import-realm")
         .withExposedPorts(8080)
@@ -37,6 +39,25 @@ public final class Keycloak {
     }
 
     private Keycloak() {
+    }
+
+    /**
+     * Reads the Keycloak image from src/test/resources/keycloak/Dockerfile, which Dependabot keeps up to date.
+     */
+    private static String image() {
+        try (InputStream dockerfile = Keycloak.class.getResourceAsStream("/keycloak/Dockerfile")) {
+            if (dockerfile == null) {
+                throw new IllegalStateException("Missing src/test/resources/keycloak/Dockerfile, which sets the Keycloak image");
+            }
+            return new String(dockerfile.readAllBytes(), StandardCharsets.UTF_8).lines()
+                .map(String::strip)
+                .filter(line -> line.startsWith("FROM "))
+                .map(line -> line.substring("FROM ".length()).strip())
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("No FROM line in src/test/resources/keycloak/Dockerfile"));
+        } catch (IOException e) {
+            throw new IllegalStateException("Couldn't read src/test/resources/keycloak/Dockerfile", e);
+        }
     }
 
     public static String issuer() {
