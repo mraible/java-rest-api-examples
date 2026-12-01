@@ -9,7 +9,7 @@ These instructions show how to create native images with Micronaut, Quarkus, Spr
 
 **Prerequisites:**
 
-- https://sdkman.io/[SDKMAN] (for Java 21 with GraalVM)
+- https://sdkman.io/[SDKMAN] (for Java 25 with GraalVM)
 - https://httpie.io/[HTTPie] (a better version of cURL)
 - A free https://auth0.com/signup[Auth0 account] and the https://github.com/auth0/auth0-cli#installation[Auth0 CLI]
 
@@ -19,9 +19,9 @@ toc::[]
 
 == Install a JDK with GraalVM
 
-Use SDKMAN to install Java 21 with GraalVM
+Use SDKMAN to install Java 25 with GraalVM
 
-  sdk install java 21.0.2-graalce
+  sdk install java 25.5.5.0+3-graalce
 
 == Generate an OAuth 2.0 Access Token
 
