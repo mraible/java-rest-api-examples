@@ -1,0 +1,24 @@
+package com.example.rest;
+
+import java.util.Map;
+
+import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
+
+/**
+ * Points the app at the Keycloak test container instead of Auth0.
+ */
+public class KeycloakResource implements QuarkusTestResourceLifecycleManager {
+
+    @Override
+    public Map<String, String> start() {
+        return Map.of(
+            "quarkus.oidc.auth-server-url", Keycloak.issuer(),
+            "quarkus.oidc.jwks-path", Keycloak.jwksUri()
+        );
+    }
+
+    @Override
+    public void stop() {
+        // Testcontainers removes the container when the test JVM exits.
+    }
+}
