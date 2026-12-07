@@ -1,6 +1,6 @@
 plugins {
     id("com.gradleup.shadow") version "9.6.1"
-    id("io.micronaut.application") version "5.0.2"
+    id("io.micronaut.application") version "5.1.0"
     id("io.micronaut.aot") version "5.1.0"
 }
 
