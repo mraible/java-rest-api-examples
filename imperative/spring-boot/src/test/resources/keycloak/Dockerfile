@@ -1,1 +1,1 @@
-FROM quay.io/keycloak/keycloak:26.8.4-0
+FROM quay.io/keycloak/keycloak:26.8.4-2
